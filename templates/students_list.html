@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale:1.0">
+    <title>Students List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="admin-name">Admin, {{ admin_name | default('Admin') }}</span>
+        </div>
+        <div class="topbar-right">
+            <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h3>Students</h3>
+        <p><a class="primary-button" href="{{ url_for('admin_add_student') }}">Add Student</a></p>
+
+        {% if students %}
+        <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for s in students %}
+                <tr>
+                    <td>{{ s.roll_no }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('admin_delete_user') }}" style="display:inline">
+                            <input type="hidden" name="roll_no" value="{{ s.roll_no }}">
+                            <input type="hidden" name="role" value="Student">
+                            <button type="submit" class="danger-button" onclick="return confirm('Delete {{ s.name }} ?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No students found.</p>
+        {% endif %}
+        <p><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

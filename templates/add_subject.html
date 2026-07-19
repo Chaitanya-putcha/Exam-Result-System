@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale:1.0">
+    <title>Add Subject</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left"><span class="admin-name">Admin, {{ admin_name | default('Admin') }}</span></div>
+        <div class="topbar-right"><a class="logout-link" href="{{ url_for('logout') }}">Logout</a></div>
+    </header>
+
+    <main class="container">
+        <h3>Add Subject</h3>
+        <form method="post" action="{{ url_for('admin_add_subject') }}">
+            <label>Subject Name:<br><input name="name" required></label><br><br>
+            <label>Assign Faculty:<br>
+                <select name="faculty_roll_no">
+                    <option value="">-- Unassigned --</option>
+                    {% for f in faculty %}
+                        <option value="{{ f.roll_no }}">{{ f.name }} ({{ f.roll_no }})</option>
+                    {% endfor %}
+                </select>
+            </label><br><br>
+            <button class="button" type="submit">Add Subject</button>
+        </form>
+        <p><a href="{{ url_for('admin_subjects') }}">Back to Subjects</a></p>
+    </main>
+</body>
+</html>

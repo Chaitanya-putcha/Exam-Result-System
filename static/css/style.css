@@ -1,0 +1,94 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background: #f4f4f4;
+    font-family: Arial, sans-serif;
+    border-color: rgb(33, 114, 219);
+    padding-top: 12px;
+}
+
+.login {
+    margin: 40px auto;
+    display: flex;
+    background:#ffffff;
+    border-radius:8px;
+    flex-direction:column;
+    width:360px;
+    text-align: center;
+}
+
+.roll_no {
+    margin-top: 10px;
+    border:1px solid #1262ad;
+    border-radius: 6px;
+}
+
+.button {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background-color: blue;
+    color:#fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.topbar {
+    position: relative;
+    width: 100%;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background: rgb(110, 110, 219);
+}
+
+.topbar-left .admin-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.topbar-right .logout-link {
+    text-decoration: none;
+    padding: 6px 10px;
+    background: #c0392b;
+    color:#fff;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.container {
+    max-width: 1000px;
+    width: 95%;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+.admin-links {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #2d9cdb;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.danger-button {
+    padding: 6px 8px;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

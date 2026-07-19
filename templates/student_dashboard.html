@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale:1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left"><span class="admin-name">Student, {{ student_name | default('Student') }}</span></div>
+        <div class="topbar-right"><a class="logout-link" href="{{ url_for('logout') }}">Logout</a></div>
+    </header>
+
+    <main class="container">
+        <h3>Your Marks</h3>
+
+        {% if cgpa is not none %}
+            <p><strong>Current CGPA:</strong> {{ cgpa }}</p>
+        {% else %}
+            <p><strong>Current CGPA:</strong> -</p>
+        {% endif %}
+
+        {% if subjects %}
+        <table>
+            <thead><tr><th>Subject</th><th>Faculty</th><th>Marks</th></tr></thead>
+            <tbody>
+            {% for s in subjects %}
+                <tr>
+                    <td>{{ s.subject_name }}</td>
+                    <td>{{s.faculty_name}}</td>
+                    <td>{{ s.marks if s.marks is not none else '-' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No marks available yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

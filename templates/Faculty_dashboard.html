@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width; initial-scale:1.0">
+        <title>Faculty Dashboard</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-left"><span class="admin-name">Faculty, {{ faculty_name | default('Faculty') }}</span></div>
+            <div class="topbar-right"><a class="logout-link" href="{{ url_for('logout') }}">Logout</a></div>
+        </header>
+
+        <main class="container">
+            <h3>Your Subjects</h3>
+            {% if subjects %}
+                <ul>
+                {% for s in subjects %}
+                    <li><a href="{{ url_for('faculty_subject_detail', subject_id=s.id) }}">{{ s.name }}</a></li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No subjects assigned.</p>
+            {% endif %}
+        </main>
+    </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subject</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left"><span class="admin-name">Faculty, {{ faculty_name | default('Faculty') }}</span></div>
+        <div class="topbar-right"><a class="logout-link" href="{{ url_for('logout') }}">Logout</a></div>
+    </header>
+
+    <main class="container">
+        <h3>Subject: {{ subject.name }}</h3>
+
+        <h4>Enrolled Students</h4>
+        {% if enrolled %}
+        <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Marks</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for e in enrolled %}
+                <tr>
+                    <td>{{ e.student_roll_no }}</td>
+                    <td>{{ e.student_name }}</td>
+                    <td>{{ e.marks if e.marks is not none else '-' }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('faculty_update_mark_route', subject_id=subject.id) }}" style="display:inline">
+                            <input type="hidden" name="student_roll_no" value="{{ e.student_roll_no }}">
+                            <input name="marks" type="number" min="0" max="100" style="width:80px" placeholder="marks">
+                            <button type="submit" class="primary-button">Save</button>
+                        </form>
+
+                        <form method="post" action="{{ url_for('faculty_remove_student', subject_id=subject.id) }}" style="display:inline">
+                            <input type="hidden" name="student_roll_no" value="{{ e.student_roll_no }}">
+                            <button class="danger-button" onclick="return confirm('Remove student?')">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No students enrolled yet.</p>
+        {% endif %}
+
+        <h4>Add Student</h4>
+        <form method="post" action="{{ url_for('faculty_add_student', subject_id=subject.id) }}">
+            <select id="student_roll_no" name="student_roll_no" required aria-label="Select student" title="Select student">
+                <option value="">-- select student --</option>
+                {% for s in available_students %}
+                    <option value="{{ s.roll_no }}">{{ s.name }} ({{ s.roll_no }})</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="primary-button">Add</button>
+        </form>
+
+        <p><a href="{{ url_for('faculty_subjects') }}">Back to Subjects</a></p>
+    </main>
+</body>
+</html>
